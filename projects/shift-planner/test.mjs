@@ -1,0 +1,15 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {shiftInfo,weekStart,analyze,formatMinutes,validDate} from "./core.mjs";
+const s=(id,date,start,end,b=0)=>({id,date,start,end,break:b});
+test("normal shift deducts break",()=>assert.equal(shiftInfo(s("1","2026-12-28","09:00","17:00",30)).paid,450));
+test("overnight shift",()=>{const a=shiftInfo(s("2","2026-12-27","23:00","06:00",20));assert.equal(a.paid,400);assert.equal(a.overnight,true);});
+test("invalid time",()=>assert.throws(()=>shiftInfo(s("1","2026-12-28","25:00","17:00"))));
+test("invalid date including leap days",()=>{assert.equal(validDate("2025-02-29"),false);assert.equal(validDate("2024-02-29"),true)});
+test("same time forbidden",()=>assert.throws(()=>shiftInfo(s("1","2026-12-28","09:00","09:00"))));
+test("break constraints",()=>{for(const b of [-1,30.1,60])assert.throws(()=>shiftInfo(s("1","2026-12-28","09:00","10:00",b)))});
+test("Monday boundaries",()=>assert.equal(weekStart("2026-12-27"),"2026-12-21"));
+test("cross-week overnight flags overlap without allocating prior week paid minutes",()=>{const a=analyze([s("1","2026-12-27","23:00","06:00"),s("2","2026-12-28","05:00","07:00")],"2026-12-28");assert.deepEqual(a.conflicts,[["1","2"]]);assert.equal(a.paid,120)});
+test("adjacent shifts do not overlap",()=>assert.equal(analyze([s("1","2026-12-28","09:00","10:00"),s("2","2026-12-28","10:00","11:00")],"2026-12-28").conflicts.length,0));
+test("minutes format",()=>assert.equal(formatMinutes(65),"1h 05m"));
+test("reject non-Monday",()=>assert.throws(()=>analyze([],"2026-12-27")));

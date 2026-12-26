@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict');const {dayNumber,plan}=require('./core.js');
+assert.equal(dayNumber('2026-03-02')-dayNumber('2026-03-01'),1);
+assert.throws(()=>dayNumber('2026-02-30'));assert.throws(()=>dayNumber('today'));
+const t=(title,due,hours,importance=2,done=false)=>({title,due,hours,importance,done});
+const now='2026-12-26';
+let p=plan([t('later','2026-12-28',1),t('today','2026-12-26',2),t('overdue','2026-12-25',1),t('done','2026-12-23',10,3,true)],now,3);
+assert.deepEqual(p.rows.map(x=>x.title),['overdue','today','later','done']);
+assert.equal(p.totalHours,4);assert.equal(p.dueSoon,3);assert.equal(p.rows[0].level,'Overdue');assert.ok(p.rows[0].conflict);
+p=plan([t('a','2026-12-26',2),t('b','2026-12-27',5)],now,3);
+assert.equal(p.atRisk,1);assert.equal(p.rows[1].conflict,true);assert.equal(p.rows[0].conflict,false);
+p=plan([t('low','2026-12-29',2,1),t('high','2026-12-29',2,3)],now,3);
+assert.equal(p.rows[0].title,'high');
+assert.throws(()=>plan([],now,0));assert.throws(()=>plan([t('oops','2026-12-26',-2)],now,3));
+assert.equal(plan([],now,3).totalHours,0);
+console.log('Deadline Desk: 15 date, validation, ordering, capacity and empty-state assertions passed.');

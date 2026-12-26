@@ -1,0 +1,20 @@
+'use strict';const $=id=>document.getElementById(id);
+let state={tasks:[],capacity:3};
+function localDate(offset=0){const d=new Date();d.setDate(d.getDate()+offset);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function save(){try{localStorage.setItem('deadline-desk:v1',JSON.stringify(state))}catch{}}
+try{const x=JSON.parse(localStorage.getItem('deadline-desk:v1'));if(x){DeadlineDesk.plan(x.tasks,localDate(),x.capacity);state=x}}catch{}
+function el(tag,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e}
+function button(text,fn){const b=el('button',text);b.type='button';b.className='secondary small';b.addEventListener('click',fn);return b}
+function view(){const p=DeadlineDesk.plan(state.tasks,localDate(),state.capacity);$('total').textContent=p.totalHours+' h';$('soon').textContent=p.dueSoon;$('risks').textContent=p.atRisk;
+ const filter=$('filter').value;const rows=p.rows.filter(t=>filter==='all'||(filter==='done'&&t.done)||(filter==='active'&&!t.done));$('tasks').replaceChildren();if(!rows.length)$('tasks').append(el('p','No tasks in this view.'));
+ for(const t of rows){const row=el('article');row.className='task'+(t.done?' done':'');const left=el('div');left.append(el('h3',t.title));left.append(el('p',[t.subject,t.due,t.hours+' h','Importance '+t.importance].filter(Boolean).join(' · ')));const status=el('span',t.level);status.className='chip';left.append(status);if(t.conflict){left.append(el('p','Capacity conflict: reduce scope, start earlier, or renegotiate the deadline.'))}
+ const controls=el('div');controls.className='actions';controls.append(button(t.done?'Reopen':'Mark done',()=>{state.tasks.find(x=>x.id===t.id).done=!t.done;view()}),button('Delete',()=>{state.tasks=state.tasks.filter(x=>x.id!==t.id);view()}));row.append(left,controls);$('tasks').append(row)}
+ save();
+}
+$('capacity').value=state.capacity;$('due').value=localDate(1);
+$('new-task').addEventListener('submit',e=>{e.preventDefault();$('error').textContent='';try{const title=$('title').value.trim();if(!title)throw Error('Enter a task title.');const t={title,subject:$('subject').value.trim(),due:$('due').value,hours:Number($('hours').value),importance:Number($('importance').value),done:false,id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)};DeadlineDesk.plan([...state.tasks,t],localDate(),state.capacity);state.tasks.push(t);$('title').value='';$('subject').value='';view();$('title').focus()}catch(e){$('error').textContent=e.message}});
+$('capacity').addEventListener('change',()=>{try{const n=Number($('capacity').value);DeadlineDesk.plan(state.tasks,localDate(),n);state.capacity=n;$('error').textContent='';view()}catch(e){$('error').textContent=e.message;$('capacity').value=state.capacity}});
+$('filter').addEventListener('change',view);
+$('example').addEventListener('click',()=>{if(state.tasks.length&&!confirm('Replace existing tasks with the example?'))return;state.tasks=[{id:'a',title:'Database practice set',subject:'DBMS',due:localDate(),hours:2,importance:3,done:false},{id:'b',title:'Web project demo',subject:'Web development',due:localDate(1),hours:5,importance:3,done:false},{id:'c',title:'Python reading',subject:'Programming',due:localDate(4),hours:2,importance:1,done:false}];view()});
+$('clear').addEventListener('click',()=>{if(confirm('Remove all completed tasks?')){state.tasks=state.tasks.filter(t=>!t.done);view()}});
+$('export').addEventListener('click',()=>{const p=DeadlineDesk.plan(state.tasks,localDate(),state.capacity);const txt=['Deadline Desk | '+localDate(),'Daily study hours: '+state.capacity,'Remaining: '+p.totalHours+' h','',...p.rows.map(t=>[t.title,t.subject,'Due '+t.due,t.hours+' h',t.level,t.conflict?'CAPACITY CONFLICT':''].filter(Boolean).join(' | '))].join('\n');const url=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));const a=el('a');a.href=url;a.download='deadline-desk-plan.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});view();

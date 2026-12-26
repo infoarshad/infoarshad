@@ -1,0 +1,14 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {lines,dedup,sortLines,normalizeWhitespace,replaceLiteral,stats} from "./core.mjs";
+test("mixed line endings",()=>assert.deepEqual(lines("a\rb\r\nc\n"),["a","b","c",""]));
+test("stable dedup",()=>assert.equal(dedup("b\na\nb\na"),"b\na"));
+test("case insensitive option",()=>assert.equal(dedup("Hello\nhello\nHELLO",true),"Hello"));
+test("sort numeric",()=>assert.equal(sortLines("2\n10\n1"),"1\n2\n10"));
+test("descending",()=>assert.equal(sortLines("b\na\nc",true),"c\nb\na"));
+test("normalize whitespace preserves line boundaries",()=>assert.equal(normalizeWhitespace(" a\t  b\r\n c  d\n"),"a b\nc d"));
+test("literal regex symbols and literal replacement",()=>assert.equal(replaceLiteral("a.*b.*",".*","$&"),"a$&b$&"));
+test("empty find blocked",()=>assert.throws(()=>replaceLiteral("hi","","!")));
+test("emoji is one code point",()=>assert.equal(stats("😀").characters,1));
+test("Unicode and CRLF line counting",()=>assert.deepEqual(stats("नमस्ते\r\nworld"),{words:2,characters:12,nonWhitespace:11,lines:2}));
+test("empty text has zero lines",()=>assert.deepEqual(stats(""),{words:0,characters:0,nonWhitespace:0,lines:0}));

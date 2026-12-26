@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+.folder-sort-manifest.json
+report.json
+issues.csv

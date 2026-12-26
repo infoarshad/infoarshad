@@ -31,10 +31,24 @@ I'm a Bachelor of Computer Applications (BCA) student based in India, exploring 
 
 ## Projects & experiments
 
-| Repository | What it contains |
-| :--- | :--- |
-| [bot-web](https://github.com/infoarshad/bot-web) | Discord dashboard template reference using TypeScript, React and Vite. The project README credits and links to its [upstream successor](https://github.com/SonMooSans/discord-bot-dashboard-next). |
-| [infoarshad](https://github.com/infoarshad/infoarshad) | My developer profile and portfolio landing page. |
+### Practical software collection
+
+Six independent, open-source portfolio projects: original utilities developed with AI assistance, included with source, documentation and automated tests.
+
+| Project | Purpose |
+|---|---|
+| [SplitFair](./projects/splitfair) | Calculate fair group expenses and settle balances. |
+| [Deadline Desk](./projects/deadline-desk) | Prioritize assignments and identify workload conflicts. |
+| [FolderSort](./projects/file-organizer) | Safely organize local files with dry-run and undo. |
+| [CSV Inspector](./projects/csv-inspector) | Audit CSV data quality and detect problems. |
+| [Shift Planner](./projects/shift-planner) | Plan shifts and calculate paid hours. |
+| [Text Toolkit](./projects/text-toolkit) | Transform, normalize and analyze plain text locally. |
+
+[**Explore the six projects and test status →**](./projects)
+
+### Other repository
+
+- [bot-web](https://github.com/infoarshad/bot-web) — Discord dashboard template reference using TypeScript, React and Vite. Its README credits the [upstream successor](https://github.com/SonMooSans/discord-bot-dashboard-next).
 
 ## What I'm working toward
 
