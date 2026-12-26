@@ -1,32 +1,54 @@
-# Arshad's GitHub Portfolio
-<p align="left"> <img src="https://komarev.com/ghpvc/?username=infoarshad&label=Profile%20views&color=0e75b6&style=flat" alt="infoarshad" /> </p>
+<div align="center">
 
-## Welcome!
+# Hi, I'm Arshad.
 
-Hello! I'm Arshad, a passionate developer skilled in various programming languages and focused on creating user-friendly and interactive applications.
+**BCA Student · Web Development · Python & JavaScript · AI-Assisted Software Development**
 
+I enjoy turning practical problems into useful software, thoughtful interfaces, and digital products.
 
-
-## About Me
-- 💻 Skilled in advanced basic languages such as Python, JavaScript and more
-- 🌱 Currently learning UI/UX design principles
-
-## Languages
-<div> 
-
-![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-
-<b align="right"> Connect with Me <b>
-<p align="right">
-<a href="https://linkedin.com/in/infoarshad"><img src="https://img.shields.io/badge/-Arshad-blue?style=flat-square&logo=Linkedin&logoColor=white&link=https://linkedin.com/in/infoarshad/"></a>
-<a href="https://github.com/infoarshad"><img src="https://img.shields.io/github/followers/infoarshad?label=follow&style=social"></a>
-<a href="https://github.com/infoarshad"><img src="https://img.shields.io/badge/Made%20By-Arshad-orange"></a>
-</p>
+[LinkedIn](https://linkedin.com/in/infoarshad) · [GitHub](https://github.com/infoarshad) · [Explore repositories](https://github.com/infoarshad?tab=repositories)
 
 </div>
 
+---
 
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=arshad&show_icons=true&theme=radical)
+## About me
+
+I'm a Bachelor of Computer Applications (BCA) student based in India, exploring software development, web technologies, and user-centered design. I'm especially interested in building small, focused applications that solve real problems.
+
+- **Development:** HTML, CSS, JavaScript and Python
+- **Design:** Responsive interfaces, UI/UX and accessibility
+- **Exploring:** Developer tooling, automation, Discord integrations and AI-assisted coding
+- **Goals:** Build well-documented projects, participate in hackathons, and grow through practical experience.
+
+## Tools & technologies
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)
+
+## Projects & experiments
+
+| Repository | What it contains |
+| :--- | :--- |
+| [bot-web](https://github.com/infoarshad/bot-web) | Discord dashboard template reference using TypeScript, React and Vite. The project README credits and links to its [upstream successor](https://github.com/SonMooSans/discord-bot-dashboard-next). |
+| [infoarshad](https://github.com/infoarshad/infoarshad) | My developer profile and portfolio landing page. |
+
+## What I'm working toward
+
+- Building practical web applications and developer utilities.
+- Learning software architecture, testing and better documentation.
+- Exploring AI-assisted workflows and responsible automation.
+- Collaborating on student projects and hackathons.
+
+## Let's connect
+
+I'm open to connecting with developers, fellow students, and people building useful technology.
+
+[**LinkedIn**](https://linkedin.com/in/infoarshad) · [**GitHub**](https://github.com/infoarshad)
+
+---
+
+<div align="center"><sub>Building, learning, and improving one project at a time.</sub></div>
