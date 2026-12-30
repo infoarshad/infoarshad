@@ -31,6 +31,11 @@ I'm a Bachelor of Computer Applications (BCA) student based in India, exploring 
 
 ## Projects & experiments
 
+### Featured tools
+
+- [StickCue](https://github.com/infoarshad/stickcue) — Local-first SRT subtitle preflight, timing diagnostics, safe retiming and exportable QA reports.
+- [Sticklance](https://github.com/infoarshad/sticklance) — Free freelancer workspace for clients, project scope, change requests and invoice drafts.
+
 ### Practical software collection
 
 Six independent, open-source portfolio projects: original utilities developed with AI assistance, included with source, documentation and automated tests.
