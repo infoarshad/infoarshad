@@ -45,7 +45,7 @@ Six independent, open-source portfolio projects: original utilities developed wi
 | [SplitFair](./projects/splitfair) | Calculate fair group expenses and settle balances. |
 | [Deadline Desk](./projects/deadline-desk) | Prioritize assignments and identify workload conflicts. |
 | [FolderSort](./projects/file-organizer) | Safely organize local files with dry-run and undo. |
-| [CSV Inspector](./projects/csv-inspector) | Audit CSV data quality and detect problems. |
+| [CSV Inspector](https://github.com/infoarshad/csv-inspector) | Private CSV/TSV preflight with browser and Python CLI. |
 | [Shift Planner](./projects/shift-planner) | Plan shifts and calculate paid hours. |
 | [Text Toolkit](./projects/text-toolkit) | Transform, normalize and analyze plain text locally. |
 
